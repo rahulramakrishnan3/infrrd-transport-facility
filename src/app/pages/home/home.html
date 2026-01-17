@@ -7,4 +7,21 @@
     <button routerLink="/add-cab" class="add-cab-button">Add A New Ride</button>
     <button routerLink="/pick-cab" class="add-cab-button">Pick A Ride</button>
   </div>
+  <div class="cab-booking-section">
+    <div class="cab-booking-card">
+      <h2>Book a Cab</h2>
+      <form>
+        <label for="pickup-location">Pickup Location:</label>
+        <input type="text" id="pickup-location" name="pickup-location" required />
+
+        <label for="dropoff-location">Drop-off Location:</label>
+        <input type="text" id="dropoff-location" name="dropoff-location" required />
+
+        <label for="pickup-time">Pickup Time:</label>
+        <input type="datetime-local" id="pickup-time" name="pickup-time" required />
+
+        <button type="submit">Book Now</button>
+      </form>
+    </div>
+  </div>
 </div>
