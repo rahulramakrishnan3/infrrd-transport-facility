@@ -5,23 +5,27 @@
   border-bottom: 1px solid #e0e0e0;
   height: 80px;
 }
-.navbar{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    flex-grow: 1;
+.navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-grow: 1;
 }
 .logo {
   font-size: 24px;
   font-weight: bold;
-  color: #333;
-  text-decoration: none;
 }
-.nav-links{
+.logo a {
+  text-decoration: none;
+  color: #000000;
+}
+.logo span {
+  color: #001aff;
+}
+.nav-links {
   display: flex;
   gap: 15px;
   list-style-type: none;
-
 }
