@@ -3,8 +3,32 @@
     <h1>Welcome to <span>Infrrd</span> Transport Facility</h1>
     <p>Your gateway to seamless transportation solutions.</p>
   </div>
-  <div class="cab-add-and-booking-section">
-    <button routerLink="/add-cab" class="add-cab-button">Add A New Ride</button>
-    <button routerLink="/pick-cab" class="add-cab-button">Pick A Ride</button>
+  <div class="search-and-result-section">
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Filter by vehicle type"
+        [(ngModel)]="filterText"
+        (ngModelChange)="filterResults(filterText)"
+      />
+    </div>
+    <div class="search-result-section">
+      <div class="card-container">
+        @if (filteredCards && filteredCards.length > 0) {
+          @for (item of filteredCards; track $index) {
+            <div class="card">
+              <h3>{{ item.vehicleType }}</h3>
+              <p>Vehicle No: {{ item.vehicleNo }}</p>
+              <p>Vacant Seats: {{ item.vacantSeats }}</p>
+              <p>Time: {{ item.time }}</p>
+              <p>Pickup Point: {{ item.pickupPoint }}</p>
+              <p>Destination: {{ item.destination }}</p>
+            </div>
+          }
+        } @else {
+          <p>Search by vehicle type.</p>
+        }
+      </div>
+    </div>
   </div>
 </div>
