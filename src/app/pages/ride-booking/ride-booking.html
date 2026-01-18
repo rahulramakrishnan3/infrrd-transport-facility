@@ -1,15 +1,25 @@
 <div class="cab-booking-section">
   <div class="cab-booking-card">
     <h2>Book a Cab</h2>
-    <form>
+    <form class="cab-booking-form" [formGroup]="bookingForm" (ngSubmit)="onSubmit()">
       <label for="pickup-location">Pickup Location:</label>
-      <input type="text" id="pickup-location" name="pickup-location" required />
+      <select name="" id="pickup-location" formControlName="pickupLocation">
+        <option value="" disabled selected>Select Location</option>
+        @for (item of items; track $index) {
+          <option value="{{ item.pickupPoint }}">{{ item.pickupPoint }}</option>
+        }
+      </select>
 
       <label for="dropoff-location">Drop-off Location:</label>
-      <input type="text" id="dropoff-location" name="dropoff-location" required />
+      <select name="" id="dropoff-location" formControlName="dropLocation">
+        <option value="" disabled selected>Select Location</option>
+        @for (item of items; track $index) {
+          <option value="{{ item.destination }}">{{ item.destination }}</option>
+        }
+      </select>
 
       <label for="pickup-time">Pickup Time:</label>
-      <input type="datetime-local" id="pickup-time" name="pickup-time" required />
+      <input type="time" id="pickup-time" name="pickup-time" required formControlName="time" />
 
       <button type="submit">Book Now</button>
     </form>

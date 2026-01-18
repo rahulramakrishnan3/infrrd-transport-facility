@@ -18,6 +18,7 @@
   background-color: #ffffff;
   transition: transform 0.2s;
   width: 400px;
+  gap: 25px;
 }
 form {
   width: 100%;
@@ -38,4 +39,12 @@ input {
 }
 button {
   width: 100%;
+}
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  height: 40px;
 }
