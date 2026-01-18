@@ -1,14 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
 export class Home implements OnInit {
+  filterControl = new FormControl('');
   filteredCards:
     | {
         id: string;
@@ -21,7 +24,6 @@ export class Home implements OnInit {
         destination: string;
       }[]
     | undefined;
-  filterText: string = '';
   cards = [
     {
       id: 'ride_0001',
@@ -127,9 +129,11 @@ export class Home implements OnInit {
 
   ngOnInit() {
     this.filteredCards = this.cards;
+    this.filterControl.valueChanges.pipe(debounceTime(500)).subscribe((value) => {
+      this.filterResultss(value || '');
+    });
   }
-  filterResults(text: string) {
-    console.log('Filtering results for:', text);
+  filterResultss(text: string) {
     this.filteredCards = this.cards.filter((card) => {
       return card.vehicleType.toLowerCase().includes(text.toLowerCase());
     });

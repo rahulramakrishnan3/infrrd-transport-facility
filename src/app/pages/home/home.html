@@ -3,14 +3,13 @@
     <h1>Welcome to <span>Infrrd</span> Transport Facility</h1>
     <p>Your gateway to seamless transportation solutions.</p>
   </div>
+  <div class="cab-add-and-booking-section">
+    <button routerLink="/add-cab" class="add-cab-button">Add a new Ride</button>
+    <button routerLink="/pick-cab" class="add-cab-button">Pick a Ride</button>
+  </div>
   <div class="search-and-result-section">
     <div class="search-section">
-      <input
-        type="text"
-        placeholder="Filter by vehicle type"
-        [(ngModel)]="filterText"
-        (ngModelChange)="filterResults(filterText)"
-      />
+      <input type="text" placeholder="Car or Bike" [formControl]="filterControl" />
     </div>
     <div class="search-result-section">
       <div class="card-container">
